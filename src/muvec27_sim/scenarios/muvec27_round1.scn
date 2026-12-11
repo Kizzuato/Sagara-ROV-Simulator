@@ -1,0 +1,166 @@
+<?xml version="1.0"?>
+<scenario>
+	<solver>
+		<multithreading max_physics_threads="4"/>
+	</solver>
+
+	<environment>
+		<ned latitude="1.559" longitude="103.638"/>
+		<ocean>
+			<water density="997.0" jerlov="0.15"/>
+			<waves height="0.0"/>
+		</ocean>
+		<atmosphere>
+			<sun azimuth="130.0" elevation="65.0"/>
+		</atmosphere>
+	</environment>
+
+	<materials>
+		<material name="Neutral" density="997.0" restitution="0.3"/>
+		<material name="BuoyancyFoam" density="300.0" restitution="0.2"/>
+		<material name="HullShell" density="650.0" restitution="0.4"/>
+		<material name="Aluminium" density="2710.0" restitution="0.6"/>
+		<material name="Rubber" density="1100.0" restitution="0.1"/>
+		<material name="PVC" density="1400.0" restitution="0.4"/>
+		<material name="Concrete" density="2400.0" restitution="0.5"/>
+		<friction_table>
+			<friction material1="Neutral" material2="Neutral" static="0.5" dynamic="0.3"/>
+			<friction material1="Rubber" material2="Neutral" static="0.9" dynamic="0.7"/>
+			<friction material1="Rubber" material2="Concrete" static="0.8" dynamic="0.6"/>
+			<friction material1="Rubber" material2="PVC" static="0.8" dynamic="0.6"/>
+			<friction material1="Aluminium" material2="Concrete" static="0.5" dynamic="0.3"/>
+			<friction material1="Aluminium" material2="PVC" static="0.5" dynamic="0.3"/>
+		</friction_table>
+	</materials>
+
+	<looks>
+		<look name="yellow" rgb="1.0 0.85 0.0" roughness="0.3"/>
+		<look name="gray" gray="0.35" roughness="0.4" metalness="0.6"/>
+		<look name="dark" rgb="0.15 0.15 0.18" roughness="0.5" metalness="0.3"/>
+		<look name="acrylic" rgb="0.75 0.90 0.95" roughness="0.1" metalness="0.1"/>
+		<look name="propeller" gray="1.0" roughness="0.3" texture="propeller_tex.png"/>
+		<look name="pool_floor" gray="1.0" roughness="0.8" texture="pool_tile.png" uv_mode="1" uv_scale="1.0"/>
+		<look name="pool_wall" rgb="0.65 0.82 0.90" roughness="0.7"/>
+		<look name="pvc_white" rgb="0.95 0.95 0.95" roughness="0.4"/>
+		<look name="gate_orange" rgb="1.0 0.35 0.05" roughness="0.4"/>
+		<look name="flare_red" rgb="0.95 0.10 0.10" roughness="0.3"/>
+		<look name="start_tex" gray="1.0" roughness="0.5" texture="start_box.png" uv_mode="0"/>
+		<look name="end_tex" gray="1.0" roughness="0.5" texture="end_box.png" uv_mode="0"/>
+	</looks>
+
+	<!-- UTM Pool Floor (depth = 1.8 m) & Perimeter Walls -->
+	<static name="PoolFloor" type="plane">
+		<material name="Concrete"/>
+		<look name="pool_floor"/>
+		<world_transform rpy="0.0 0.0 0.0" xyz="0.0 0.0 1.8"/>
+	</static>
+
+	<static name="WallSouth" type="box">
+		<dimensions xyz="0.2 26.0 2.0"/>
+		<material name="Concrete"/>
+		<look name="pool_wall"/>
+		<world_transform rpy="0.0 0.0 0.0" xyz="-2.5 9.0 0.9"/>
+	</static>
+
+	<static name="WallNorth" type="box">
+		<dimensions xyz="0.2 26.0 2.0"/>
+		<material name="Concrete"/>
+		<look name="pool_wall"/>
+		<world_transform rpy="0.0 0.0 0.0" xyz="8.0 9.0 0.9"/>
+	</static>
+
+	<static name="WallWest" type="box">
+		<dimensions xyz="10.5 0.2 2.0"/>
+		<material name="Concrete"/>
+		<look name="pool_wall"/>
+		<world_transform rpy="0.0 0.0 0.0" xyz="2.75 -4.0 0.9"/>
+	</static>
+
+	<static name="WallEast" type="box">
+		<dimensions xyz="10.5 0.2 2.0"/>
+		<material name="Concrete"/>
+		<look name="pool_wall"/>
+		<world_transform rpy="0.0 0.0 0.0" xyz="2.75 22.0 0.9"/>
+	</static>
+
+	<!-- Start & END Markers -->
+	<static name="StartMarker" type="box">
+		<dimensions xyz="1.0 1.0 0.01"/>
+		<material name="PVC"/>
+		<look name="start_tex"/>
+		<world_transform rpy="0.0 0.0 0.0" xyz="0.0 0.0 1.795"/>
+	</static>
+
+	<static name="EndMarker" type="box">
+		<dimensions xyz="1.0 1.0 0.01"/>
+		<material name="PVC"/>
+		<look name="end_tex"/>
+		<world_transform rpy="0.0 0.0 0.0" xyz="0.4 4.6 1.795"/>
+	</static>
+
+	<!-- Gate 1 (X = 5.2, Y = -1.1 .. 1.4, opening width 2.5 m) -->
+	<static name="G1_PostLeft" type="cylinder">
+		<dimensions radius="0.04" height="1.5"/>
+		<material name="PVC"/>
+		<look name="pvc_white"/>
+		<world_transform rpy="0.0 0.0 0.0" xyz="5.2 -1.1 1.05"/>
+	</static>
+
+	<static name="G1_PostRight" type="cylinder">
+		<dimensions radius="0.04" height="1.5"/>
+		<material name="PVC"/>
+		<look name="pvc_white"/>
+		<world_transform rpy="0.0 0.0 0.0" xyz="5.2 1.4 1.05"/>
+	</static>
+
+	<static name="G1_Crossbar" type="cylinder">
+		<dimensions radius="0.04" height="2.58"/>
+		<material name="PVC"/>
+		<look name="gate_orange"/>
+		<world_transform rpy="1.5708 0.0 0.0" xyz="5.2 0.15 0.30"/>
+	</static>
+
+	<!-- Gate 2 (Y = 10.7, X = 1.6 .. 4.0, opening width 2.4 m) -->
+	<static name="G2_PostBottom" type="cylinder">
+		<dimensions radius="0.04" height="1.5"/>
+		<material name="PVC"/>
+		<look name="pvc_white"/>
+		<world_transform rpy="0.0 0.0 0.0" xyz="1.6 10.7 1.05"/>
+	</static>
+
+	<static name="G2_PostTop" type="cylinder">
+		<dimensions radius="0.04" height="1.5"/>
+		<material name="PVC"/>
+		<look name="pvc_white"/>
+		<world_transform rpy="0.0 0.0 0.0" xyz="4.0 10.7 1.05"/>
+	</static>
+
+	<static name="G2_Crossbar" type="cylinder">
+		<dimensions radius="0.04" height="2.48"/>
+		<material name="PVC"/>
+		<look name="gate_orange"/>
+		<world_transform rpy="0.0 1.5708 0.0" xyz="2.8 10.7 0.30"/>
+	</static>
+
+	<!-- Orange Buoys Line along G2 (5 m) -->
+	<static name="Buoy1" type="sphere"><dimensions radius="0.12"/><material name="PVC"/><look name="gate_orange"/><world_transform rpy="0 0 0" xyz="2.9 11.7 0.15"/></static>
+	<static name="Buoy2" type="sphere"><dimensions radius="0.12"/><material name="PVC"/><look name="gate_orange"/><world_transform rpy="0 0 0" xyz="2.9 12.7 0.15"/></static>
+	<static name="Buoy3" type="sphere"><dimensions radius="0.12"/><material name="PVC"/><look name="gate_orange"/><world_transform rpy="0 0 0" xyz="2.9 13.7 0.15"/></static>
+	<static name="Buoy4" type="sphere"><dimensions radius="0.12"/><material name="PVC"/><look name="gate_orange"/><world_transform rpy="0 0 0" xyz="2.9 14.7 0.15"/></static>
+	<static name="Buoy5" type="sphere"><dimensions radius="0.12"/><material name="PVC"/><look name="gate_orange"/><world_transform rpy="0 0 0" xyz="2.9 15.7 0.15"/></static>
+
+	<!-- Flare Target (10 pts on touch) -->
+	<static name="Flare" type="cylinder">
+		<dimensions radius="0.06" height="1.4"/>
+		<material name="PVC"/>
+		<look name="flare_red"/>
+		<world_transform rpy="0.0 0.0 0.0" xyz="3.5 16.3 1.1"/>
+	</static>
+
+	<!-- ROV Model -->
+	<include file="$(find muvec27_sim)/scenarios/muvec27_rov.scn">
+		<arg name="robot_name" value="MUVEC27"/>
+		<arg name="robot_position" value="0.0 0.0 0.8"/>
+		<arg name="robot_rpy" value="0.0 0.0 0.0"/>
+	</include>
+</scenario>

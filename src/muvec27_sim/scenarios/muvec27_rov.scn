@@ -1,0 +1,291 @@
+<?xml version="1.0"?>
+<scenario>
+	<robot name="$(arg robot_name)" fixed="false" self_collisions="false">
+		<base_link name="Vehicle" type="compound" physics="submerged">
+			<!-- Buoyancy foam at top (CB above CG for pitch/roll stability) -->
+			<external_part name="FoamLeft" type="box" physics="submerged" buoyant="true">
+				<dimensions xyz="0.36 0.07 0.07"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				<material name="BuoyancyFoam"/>
+				<look name="yellow"/>
+				<compound_transform rpy="0.0 0.0 0.0" xyz="0.0 -0.14 -0.07"/>
+			</external_part>
+
+			<external_part name="FoamRight" type="box" physics="submerged" buoyant="true">
+				<dimensions xyz="0.36 0.07 0.07"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				<material name="BuoyancyFoam"/>
+				<look name="yellow"/>
+				<compound_transform rpy="0.0 0.0 0.0" xyz="0.0 0.14 -0.07"/>
+			</external_part>
+
+			<!-- Main watertight electronics cylinder -->
+			<external_part name="ElectronicsHull" type="cylinder" physics="submerged" buoyant="true">
+				<dimensions radius="0.06" height="0.30"/>
+				<origin rpy="0.0 1.5708 0.0" xyz="0.0 0.0 0.0"/>
+				<material name="HullShell"/>
+				<look name="acrylic"/>
+				<compound_transform rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.01"/>
+			</external_part>
+
+			<!-- Heavy battery pod at bottom (CG below CB) -->
+			<external_part name="BatteryPod" type="cylinder" physics="submerged" buoyant="true">
+				<dimensions radius="0.045" height="0.22"/>
+				<origin rpy="0.0 1.5708 0.0" xyz="0.0 0.0 0.0"/>
+				<material name="Aluminium"/>
+				<look name="dark"/>
+				<compound_transform rpy="0.0 0.0 0.0" xyz="-0.02 0.0 0.09"/>
+			</external_part>
+
+			<!-- Frame skids & soft front bumper -->
+			<external_part name="SkidLeft" type="box" physics="submerged" buoyant="true">
+				<dimensions xyz="0.38 0.025 0.025"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				<material name="Aluminium"/>
+				<look name="gray"/>
+				<compound_transform rpy="0.0 0.0 0.0" xyz="0.0 -0.14 0.13"/>
+			</external_part>
+
+			<external_part name="SkidRight" type="box" physics="submerged" buoyant="true">
+				<dimensions xyz="0.38 0.025 0.025"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				<material name="Aluminium"/>
+				<look name="gray"/>
+				<compound_transform rpy="0.0 0.0 0.0" xyz="0.0 0.14 0.13"/>
+			</external_part>
+
+			<external_part name="FrontBumper" type="box" physics="submerged" buoyant="false">
+				<dimensions xyz="0.025 0.34 0.03"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				<material name="Rubber"/>
+				<look name="dark"/>
+				<compound_transform rpy="0.0 0.0 0.0" xyz="0.205 0.0 0.02"/>
+			</external_part>
+		</base_link>
+
+		<!-- 3-Axis Gripper: Axis 1 (Yaw), Axis 2 (Pitch), Axis 3 (Jaw Clamp) -->
+		<link name="ArmYawBase" type="box" physics="submerged" buoyant="true">
+			<dimensions xyz="0.05 0.05 0.04"/>
+			<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			<material name="HullShell"/>
+			<look name="gray"/>
+		</link>
+
+		<joint name="arm_yaw" type="revolute">
+			<parent name="Vehicle"/>
+			<child name="ArmYawBase"/>
+			<origin rpy="0.0 0.0 0.0" xyz="0.18 0.0 0.08"/>
+			<axis xyz="0.0 0.0 1.0"/>
+			<limits min="-0.70" max="0.70"/>
+		</joint>
+
+		<link name="ArmBoom" type="compound" physics="submerged">
+			<external_part name="BoomRod" type="box" physics="submerged" buoyant="true">
+				<dimensions xyz="0.18 0.03 0.025"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				<material name="HullShell"/>
+				<look name="gray"/>
+				<compound_transform rpy="0.0 0.0 0.0" xyz="0.09 0.0 0.0"/>
+			</external_part>
+
+			<external_part name="LowerPalm" type="box" physics="submerged" buoyant="true">
+				<dimensions xyz="0.10 0.075 0.015"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				<material name="Rubber"/>
+				<look name="dark"/>
+				<compound_transform rpy="0.0 0.0 0.0" xyz="0.21 0.0 0.03"/>
+			</external_part>
+
+			<external_part name="SideGuideLeft" type="box" physics="submerged" buoyant="true">
+				<dimensions xyz="0.08 0.012 0.04"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				<material name="Rubber"/>
+				<look name="dark"/>
+				<compound_transform rpy="0.0 0.0 0.0" xyz="0.215 -0.04 0.01"/>
+			</external_part>
+
+			<external_part name="SideGuideRight" type="box" physics="submerged" buoyant="true">
+				<dimensions xyz="0.08 0.012 0.04"/>
+				<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+				<material name="Rubber"/>
+				<look name="dark"/>
+				<compound_transform rpy="0.0 0.0 0.0" xyz="0.215 0.04 0.01"/>
+			</external_part>
+		</link>
+
+		<joint name="arm_pitch" type="revolute">
+			<parent name="ArmYawBase"/>
+			<child name="ArmBoom"/>
+			<origin rpy="0.0 0.0 0.0" xyz="0.03 0.0 0.01"/>
+			<axis xyz="0.0 1.0 0.0"/>
+			<limits min="-0.40" max="1.15"/>
+		</joint>
+
+		<link name="GripperFinger" type="box" physics="submerged" buoyant="true">
+			<dimensions xyz="0.095 0.055 0.015"/>
+			<origin rpy="0.0 0.0 0.0" xyz="0.0475 0.0 0.0"/>
+			<material name="Rubber"/>
+			<look name="yellow"/>
+		</link>
+
+		<joint name="gripper_jaw" type="revolute">
+			<parent name="ArmBoom"/>
+			<child name="GripperFinger"/>
+			<origin rpy="0.0 0.0 0.0" xyz="0.16 0.0 -0.025"/>
+			<axis xyz="0.0 1.0 0.0"/>
+			<limits min="-0.85" max="0.30"/>
+		</joint>
+
+		<!-- NOTE: Define all JOINT servos BEFORE LINK thrusters (ROS2ScenarioParser.cpp iterates servos until first non-JOINT actuator) -->
+		<actuator name="ServoArmYaw" type="servo">
+			<joint name="arm_yaw"/>
+			<controller position_gain="0.4" velocity_gain="0.5" max_torque="4.0" max_velocity="1.2"/>
+			<initial position="0.0"/>
+		</actuator>
+
+		<actuator name="ServoArmPitch" type="servo">
+			<joint name="arm_pitch"/>
+			<controller position_gain="0.4" velocity_gain="0.5" max_torque="5.0" max_velocity="1.2"/>
+			<initial position="0.15"/>
+		</actuator>
+
+		<actuator name="ServoGripperJaw" type="servo">
+			<joint name="gripper_jaw"/>
+			<controller position_gain="0.4" velocity_gain="0.5" max_torque="3.5" max_velocity="1.5"/>
+			<initial position="-0.60"/>
+		</actuator>
+
+		<!-- 6 Thrusters: 4 Vectored 45 deg + 2 Vertical (order matches B matrix in rov_controller.py) -->
+		<actuator name="ThrusterFR" type="simple_thruster">
+			<link name="Vehicle"/>
+			<origin rpy="0.0 0.0 -0.7854" xyz="0.15 0.15 0.0"/>
+			<specs inverted="false"/>
+			<propeller right="true">
+				<mesh filename="propeller.obj" scale="0.45"/>
+				<material name="Neutral"/>
+				<look name="propeller"/>
+			</propeller>
+			<limits max_positive_thrust="20.0" max_negative_thrust="20.0"/>
+		</actuator>
+
+		<actuator name="ThrusterFL" type="simple_thruster">
+			<link name="Vehicle"/>
+			<origin rpy="0.0 0.0 0.7854" xyz="0.15 -0.15 0.0"/>
+			<specs inverted="false"/>
+			<propeller right="false">
+				<mesh filename="propeller.obj" scale="0.45"/>
+				<material name="Neutral"/>
+				<look name="propeller"/>
+			</propeller>
+			<limits max_positive_thrust="20.0" max_negative_thrust="20.0"/>
+		</actuator>
+
+		<actuator name="ThrusterRR" type="simple_thruster">
+			<link name="Vehicle"/>
+			<origin rpy="0.0 0.0 0.7854" xyz="-0.15 0.15 0.0"/>
+			<specs inverted="false"/>
+			<propeller right="false">
+				<mesh filename="propeller.obj" scale="0.45"/>
+				<material name="Neutral"/>
+				<look name="propeller"/>
+			</propeller>
+			<limits max_positive_thrust="20.0" max_negative_thrust="20.0"/>
+		</actuator>
+
+		<actuator name="ThrusterRL" type="simple_thruster">
+			<link name="Vehicle"/>
+			<origin rpy="0.0 0.0 -0.7854" xyz="-0.15 -0.15 0.0"/>
+			<specs inverted="false"/>
+			<propeller right="true">
+				<mesh filename="propeller.obj" scale="0.45"/>
+				<material name="Neutral"/>
+				<look name="propeller"/>
+			</propeller>
+			<limits max_positive_thrust="20.0" max_negative_thrust="20.0"/>
+		</actuator>
+
+		<actuator name="ThrusterVL" type="simple_thruster">
+			<link name="Vehicle"/>
+			<origin rpy="0.0 1.5708 0.0" xyz="0.0 -0.14 -0.01"/>
+			<specs inverted="false"/>
+			<propeller right="true">
+				<mesh filename="propeller.obj" scale="0.45"/>
+				<material name="Neutral"/>
+				<look name="propeller"/>
+			</propeller>
+			<limits max_positive_thrust="20.0" max_negative_thrust="20.0"/>
+		</actuator>
+
+		<actuator name="ThrusterVR" type="simple_thruster">
+			<link name="Vehicle"/>
+			<origin rpy="0.0 1.5708 0.0" xyz="0.0 0.14 -0.01"/>
+			<specs inverted="false"/>
+			<propeller right="false">
+				<mesh filename="propeller.obj" scale="0.45"/>
+				<material name="Neutral"/>
+				<look name="propeller"/>
+			</propeller>
+			<limits max_positive_thrust="20.0" max_negative_thrust="20.0"/>
+		</actuator>
+
+		<!-- Sensors: IMU, Pressure, Ground-Truth Odom, Front Camera, Bottom Camera -->
+		<sensor name="imu" type="imu" rate="50.0">
+			<link name="Vehicle"/>
+			<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			<noise angle="0.005 0.005 0.01" angular_velocity="0.005"/>
+			<ros_publisher topic="/rov/imu"/>
+		</sensor>
+
+		<sensor name="pressure" type="pressure" rate="25.0">
+			<link name="Vehicle"/>
+			<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			<noise pressure="25.0"/>
+			<ros_publisher topic="/rov/pressure"/>
+		</sensor>
+
+		<sensor name="odom" type="odometry" rate="30.0">
+			<link name="Vehicle"/>
+			<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+			<ros_publisher topic="/rov/odom"/>
+		</sensor>
+
+		<!-- Front Camera (+Z optical -> +X body forward, -Y optical -> -Z body up) -->
+		<sensor name="front_cam" type="camera" rate="20.0">
+			<link name="Vehicle"/>
+			<origin rpy="1.5708 0.0 1.5708" xyz="0.20 0.0 -0.02"/>
+			<specs resolution_x="640" resolution_y="360" horizontal_fov="82.0"/>
+			<ros_publisher topic="/rov/front_cam"/>
+		</sensor>
+
+		<!-- Bottom Camera (+Z optical -> +Z body down, -Y optical -> +X body forward) -->
+		<sensor name="bottom_cam" type="camera" rate="20.0">
+			<link name="Vehicle"/>
+			<origin rpy="0.0 0.0 1.5708" xyz="0.04 0.0 0.14"/>
+			<specs resolution_x="640" resolution_y="360" horizontal_fov="82.0"/>
+			<ros_publisher topic="/rov/bottom_cam"/>
+		</sensor>
+
+		<!-- Front & Bottom Illumination Lights (offset from lens to minimize backscatter) -->
+		<light name="FrontLight">
+			<link name="Vehicle"/>
+			<specs illuminance="25000.0" radius="0.035" cone_angle="75.0"/>
+			<color rgb="1.0 0.98 0.94"/>
+			<origin rpy="0.0 1.5708 0.0" xyz="0.20 0.12 -0.04"/>
+			<ros_service topic="/rov/front_light/set_enabled"/>
+		</light>
+
+		<light name="BottomLight">
+			<link name="Vehicle"/>
+			<specs illuminance="18000.0" radius="0.035" cone_angle="85.0"/>
+			<color rgb="1.0 0.98 0.94"/>
+			<origin rpy="0.0 0.0 0.0" xyz="0.04 -0.10 0.14"/>
+			<ros_service topic="/rov/bottom_light/set_enabled"/>
+		</light>
+
+		<ros_subscriber thrusters="/rov/thruster_setpoints" servos="/rov/servo_setpoints"/>
+		<ros_publisher thrusters="/rov/thruster_state" servos="/rov/joint_states"/>
+		<ros_base_link_transform publish="true"/>
+
+		<world_transform rpy="$(arg robot_rpy)" xyz="$(arg robot_position)"/>
+	</robot>
+</scenario>
